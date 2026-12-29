@@ -8,8 +8,10 @@ abstract class Root
 {
     public function __construct()
     {
-        // This is important for Doctrine annotation reader to work
-        AnnotationRegistry::registerLoader('class_exists');
+        // Needed for Doctrine annotations 1.x; 2.x uses Composer autoloading directly
+        if (method_exists(AnnotationRegistry::class, 'registerLoader')) {
+            AnnotationRegistry::registerLoader('class_exists');
+        }
     }
 
     /**

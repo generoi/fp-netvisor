@@ -22,7 +22,7 @@
         "php": ">=7.2",
         "ext-mbstring": "*",
         "jms/serializer": "^3.11",
-        "doctrine/annotations": "^1.0",
+        "doctrine/annotations": "^1.0 || ^2.0",
         "guzzlehttp/guzzle": "^7.2"
     },
 
