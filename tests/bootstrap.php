@@ -6,4 +6,6 @@ set_include_path(dirname(__DIR__) . '/library' . PATH_SEPARATOR . __DIR__ . PATH
 
 require __DIR__ . '/../vendor/autoload.php';
 
-\Doctrine\Common\Annotations\AnnotationRegistry::registerAutoloadNamespace('JMS\Serializer\Annotation', __DIR__ . '/../vendor/jms/serializer/src');
+if (method_exists(\Doctrine\Common\Annotations\AnnotationRegistry::class, 'registerAutoloadNamespace')) {
+    \Doctrine\Common\Annotations\AnnotationRegistry::registerAutoloadNamespace('JMS\Serializer\Annotation', __DIR__ . '/../vendor/jms/serializer/src');
+}
